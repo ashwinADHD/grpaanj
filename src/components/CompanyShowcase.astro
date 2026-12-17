@@ -1,0 +1,64 @@
+---
+import type { GroupCompany } from "../lib/content";
+
+interface Props {
+  companies: GroupCompany[];
+}
+
+const { companies } = Astro.props;
+---
+
+<div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+  {
+    companies.map((company) => (
+      <article class="group flex flex-col overflow-hidden rounded-xl border border-line bg-surface shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
+        <div class="aspect-[16/10] overflow-hidden bg-slate-100">
+          <img
+            src={company.image}
+            alt={company.name}
+            class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+            loading="lazy"
+          />
+        </div>
+
+        <div class="flex flex-1 flex-col p-6">
+          <h3 class="font-heading text-xl font-bold text-heading">
+            {company.href ? (
+              <a
+                href={company.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 transition-colors hover:text-accent"
+              >
+                <span>{company.name}</span>
+                <span aria-hidden="true" class="text-base opacity-70">
+                  ↗
+                </span>
+              </a>
+            ) : (
+              company.name
+            )}
+          </h3>
+
+          <p class="mt-2.5 flex-1 text-sm leading-relaxed text-body">
+            {company.summary}
+          </p>
+
+          {company.href && (
+            <div class="mt-5 border-t border-line pt-4">
+              <a
+                href={company.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-accent transition-colors hover:text-accent-hover"
+              >
+                <span>Visit Website</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          )}
+        </div>
+      </article>
+    ))
+  }
+</div>

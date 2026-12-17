@@ -15,7 +15,7 @@ const gaId = import.meta.env.PUBLIC_GA_ID;
 ---
 
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta http-equiv="x-ua-compatible" content="ie=edge" />
@@ -29,13 +29,6 @@ const gaId = import.meta.env.PUBLIC_GA_ID;
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap"
       rel="stylesheet"
     />
-    <script is:inline>
-      (function () {
-        const hour = new Date().getHours();
-        const theme = hour >= 6 && hour < 18 ? "light" : "dark";
-        document.documentElement.setAttribute("data-theme", theme);
-      })();
-    </script>
     {
       gaId && (
         <script

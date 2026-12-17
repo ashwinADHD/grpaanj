@@ -17,7 +17,7 @@ export default function WhatsAppButton({
   return (
     <div className="fixed bottom-5 right-5 z-50 flex flex-col items-end gap-3">
       {open && (
-        <div className="w-72 overflow-hidden rounded-xl border border-line bg-surface shadow-xl">
+        <div className="w-[calc(100vw-2.5rem)] max-w-xs overflow-hidden rounded-xl border border-line bg-surface shadow-xl">
           <div className="flex items-center justify-between bg-emerald-600 px-4 py-3 text-white">
             <span className="text-sm font-semibold">WhatsApp Chat!</span>
             <button

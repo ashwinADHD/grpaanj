@@ -8,6 +8,7 @@ export interface HeroSlide {
 
 export interface GroupCompany {
   name: string;
+  summary: string;
   image: string;
   href?: string;
 }
@@ -33,6 +34,7 @@ export interface LeaderProfile {
 export interface JobOpening {
   title: string;
   code: string;
+  division: "Accounts" | "Software Development";
   description: string;
   skills: string[];
 }
@@ -77,32 +79,24 @@ export const HOME_INTRO = {
 export const GROUP_COMPANIES: GroupCompany[] = [
   {
     name: "Aanjaay Technologies",
+    summary:
+      "Software development, portal development, web hosting & domain services, and software training.",
     image: "/images/aanjaay-technologies.jpg",
     href: "http://www.aanjaay.com/",
   },
   {
-    name: "Agrata Biotech",
-    image: "/images/agrata-biotech.jpg",
-    href: "http://www.agratabiotech.com/",
-  },
-  {
-    name: "Terrapin Remedies Limited",
-    image: "/images/kabra-drugs.jpg",
-    href: "http://terrapinremedies.com/",
-  },
-  {
     name: "Aakkam Corporate Solutions",
+    summary:
+      "Resource raising, M&A advisory, IPO advisory, venture capital funding, due diligence, and restructuring.",
     image: "/images/corporate-solutions.jpg",
-    href: "http://www.aakkamcorp.com/",
+    href: "https://aakkamcorp.com",
   },
   {
-    name: "Aakkam Impex Corporation",
-    image: "/images/software-exports.jpg",
-  },
-  {
-    name: "Nexgen Animators Private Limited",
-    image: "/images/nexgen-animators.jpg",
-    href: "http://www.nexgenanimators.com/",
+    name: "Aanjaay Industries Limited",
+    summary:
+      "Diversified industrial and manufacturing operations under the Aanjaay Group.",
+    image: "/images/aanjaay-industries.jpg",
+    href: "https://www.aanjaayind.com",
   },
 ];
 
@@ -146,7 +140,7 @@ export const ABOUT_HIGHLIGHTS: AboutHighlight[] = [
   {
     title: "Our Activities",
     description:
-      "The group companies of Aanjaay are Nexgen Animators Private Limited, Agrata Biotech, Aanjaay Technologies, Kabra Drugs Limited, Aakkam Corporate Solution and Aakkam Impex Corporation.",
+      "The group companies of Aanjaay include Aanjaay Technologies, Aakkam Corporate Solutions, and Aanjaay Industries Limited.",
     icon: "cpu",
   },
 ];
@@ -200,6 +194,7 @@ export const JOB_OPENINGS: JobOpening[] = [
   {
     title: "Accounts Assistant",
     code: "AA-AGC",
+    division: "Accounts",
     description:
       "Aanjaay Group is looking for Accounts Assistant, for its group companies, with hands on experience in managing day to day accounts, preparation of Cheques and other financial reports and entry, preparation of Trial Balance & Ledger, Taxation, E-filing & finalization of Accounts.",
     skills: [
@@ -210,6 +205,7 @@ export const JOB_OPENINGS: JobOpening[] = [
   {
     title: "Marketing Executive",
     code: "ME2-CIL",
+    division: "Software Development",
     description:
       "Aanjaay Group is looking for Marketing Executives, for its Software Development Division, with minimum 2 - 3 years experience in selling Software Products or experienced in Selling Portals. Salary is not a criteria for the suitable candidate.",
     skills: [
@@ -220,6 +216,7 @@ export const JOB_OPENINGS: JobOpening[] = [
   {
     title: "Tele Marketing Executives",
     code: "TM-CIL",
+    division: "Software Development",
     description:
       "Aanjaay Group is looking for Female Tele Marketing Executives, for its Software Development Division, with minimum 1 - 2 years experience in selling Software Products or experienced in Selling Portals. Salary is not a criteria for the suitable candidate.",
     skills: [
@@ -231,7 +228,7 @@ export const JOB_OPENINGS: JobOpening[] = [
 
 export const SOLUTIONS_CONTENT = {
   overview:
-    "Our Domain Expertise in different segments coupled with business intelligence, embedded intelligences, support systems, software, hardware platforms, operative systems and combination of process excellence, quality frameworks, service delivery capabilities enable us to offer a wide range of services which are exclusive, flexible and evolving. Our service offerings will help customers to have an easy go in the complex business environment through concept to development services which covers strategy, architecture, development, testing, deployment, integration, validation and support.",
+    "Our Domain Expertise in different segments coupled with business intelligence, embedded intelligences, support systems, software, hardware platforms, operative systems and combination of process excellence, quality frameworks, service delivery capabilities enable us to offer a wide range of services which are exclusive, flexible and evolving. Our service offerings will help customers to have a easy go in the complex business environment through concept to development services which covers strategy, architecture, development, testing, deployment, integration, validation and support.",
   services: [
     "Software Development",
     "Portal Development",

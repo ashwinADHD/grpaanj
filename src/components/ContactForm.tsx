@@ -156,8 +156,8 @@ export default function ContactForm({ recipientEmail }: ContactFormProps) {
           role="status"
           className={`rounded-lg px-4 py-3 text-sm font-medium ${
             status === "error"
-              ? "bg-red-500/10 text-red-600 dark:text-red-400"
-              : "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400"
+              ? "bg-red-50 text-red-700"
+              : "bg-emerald-50 text-emerald-800"
           }`}
         >
           {feedback}

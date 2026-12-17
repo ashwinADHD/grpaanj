@@ -1,7 +1,6 @@
 /** @type {import('tailwindcss').Config} */
 export default {
   content: ["./src/**/*.{astro,html,js,jsx,md,mdx,ts,tsx}"],
-  darkMode: ["class", '[data-theme="dark"]'],
   theme: {
     extend: {
       colors: {
@@ -20,7 +19,7 @@ export default {
         body: ["Inter", "system-ui", "sans-serif"],
       },
       boxShadow: {
-        nav: "0 4px 16px var(--color-nav-shadow)",
+        nav: "0 4px 20px var(--color-nav-shadow)",
       },
     },
   },

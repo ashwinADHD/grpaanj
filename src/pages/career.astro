@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import PageBanner from "../components/PageBanner.astro";
+import CareerBoard from "../components/CareerBoard";
 import { CAREER_SECTIONS, JOB_OPENINGS } from "../lib/content";
 import { SITE } from "../lib/site";
 ---
@@ -8,7 +9,7 @@ import { SITE } from "../lib/site";
 <BaseLayout title="Career - Aanjaay Group">
   <PageBanner title="Career" />
 
-  <section class="mx-auto max-w-6xl space-y-10 px-4 py-14 sm:px-6">
+  <section class="mx-auto max-w-5xl space-y-10 px-4 py-14 sm:px-6">
     {
       CAREER_SECTIONS.map((section) => (
         <div class="space-y-4">
@@ -25,52 +26,20 @@ import { SITE } from "../lib/site";
     }
   </section>
 
-  <section class="bg-surface/60 border-t border-line py-14">
-    <div class="mx-auto max-w-6xl px-4 sm:px-6">
-      <h2 class="mb-8 text-center font-heading text-3xl font-bold text-heading">
-        Current Career Opportunities
-      </h2>
-
-      <div class="grid gap-6">
-        {
-          JOB_OPENINGS.map((job) => (
-            <article class="rounded-xl border border-line bg-surface p-6 shadow-sm">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <h3 class="font-heading text-xl font-bold text-heading">
-                  {job.title}
-                </h3>
-                <span class="bg-accent/10 rounded-full px-3 py-1 text-xs font-semibold text-accent">
-                  Job Code: {job.code}
-                </span>
-              </div>
-
-              <p class="mt-4 text-sm leading-relaxed text-body">
-                {job.description}
-              </p>
-
-              <div class="mt-4">
-                <h4 class="text-sm font-semibold text-heading">Key Skills</h4>
-                <ul class="mt-2 list-disc space-y-1 pl-5 text-sm text-body">
-                  {job.skills.map((skill) => (
-                    <li>{skill}</li>
-                  ))}
-                </ul>
-              </div>
-
-              <p class="mt-5 text-sm text-body">
-                To apply for this job send your updated resume to{" "}
-                <a
-                  href={`mailto:${SITE.email}?subject=${encodeURIComponent(`Application for ${job.code} - ${job.title}`)}`}
-                  class="font-semibold text-accent hover:text-accent-hover"
-                >
-                  {SITE.email}
-                </a>{" "}
-                and please mention the job code in the subject line.
-              </p>
-            </article>
-          ))
-        }
+  <section class="bg-surface/50 border-t border-line py-14">
+    <div class="mx-auto max-w-5xl px-4 sm:px-6">
+      <div class="mb-8 text-center">
+        <p
+          class="text-xs font-semibold uppercase tracking-widest text-accent sm:text-sm"
+        >
+          Join Our Team
+        </p>
+        <h2 class="mt-2 font-heading text-3xl font-bold text-heading">
+          Current Career Opportunities
+        </h2>
       </div>
+
+      <CareerBoard client:visible jobs={JOB_OPENINGS} applyEmail={SITE.email} />
     </div>
   </section>
 </BaseLayout>

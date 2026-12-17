@@ -7,21 +7,21 @@ import { ABOUT_HIGHLIGHTS, HOME_INTRO, LEADERS } from "../lib/content";
 <BaseLayout title="About Us - Aanjaay Group | Software Development | Animation">
   <PageBanner title="About Us" />
 
-  <section class="mx-auto max-w-6xl px-4 py-14 sm:px-6">
+  <section class="mx-auto max-w-5xl px-4 py-14 sm:px-6">
     <div class="space-y-4 text-base leading-relaxed text-body">
       {HOME_INTRO.paragraphs.map((p) => <p>{p}</p>)}
     </div>
   </section>
 
-  <section class="bg-surface/60 border-y border-line py-14">
+  <section class="bg-surface/50 border-y border-line py-14">
     <div class="mx-auto max-w-6xl px-4 sm:px-6">
       <div class="grid gap-6 md:grid-cols-3">
         {
           ABOUT_HIGHLIGHTS.map((item) => (
             <div class="rounded-xl border border-line bg-surface p-6 shadow-sm">
-              <h3 class="font-heading text-xl font-bold text-heading">
+              <h2 class="font-heading text-xl font-bold text-heading">
                 {item.title}
-              </h3>
+              </h2>
               <p class="mt-3 text-sm leading-relaxed text-body">
                 {item.description}
               </p>
@@ -33,9 +33,17 @@ import { ABOUT_HIGHLIGHTS, HOME_INTRO, LEADERS } from "../lib/content";
   </section>
 
   <section class="mx-auto max-w-6xl px-4 py-14 sm:px-6">
-    <h2 class="mb-8 text-center font-heading text-3xl font-bold text-heading">
-      People Behind Us
-    </h2>
+    <div class="mb-10 text-center">
+      <p
+        class="text-xs font-semibold uppercase tracking-widest text-accent sm:text-sm"
+      >
+        Leadership
+      </p>
+      <h2 class="mt-2 font-heading text-3xl font-bold text-heading">
+        People Behind Us
+      </h2>
+    </div>
+
     <div class="grid gap-6 md:grid-cols-2">
       {
         LEADERS.map((leader) => (
