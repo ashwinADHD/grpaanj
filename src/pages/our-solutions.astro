@@ -1,0 +1,37 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageBanner from "../components/PageBanner.astro";
+import { SOLUTIONS_CONTENT } from "../lib/content";
+---
+
+<BaseLayout
+  title="Our Solutions - Aanjaay Group | Software Training | Biotechnology"
+>
+  <PageBanner title="Our Solutions" />
+
+  <section class="mx-auto max-w-6xl px-4 py-14 sm:px-6">
+    <p class="text-base leading-relaxed text-body">
+      {SOLUTIONS_CONTENT.overview}
+    </p>
+
+    <div
+      class="mt-10 rounded-xl border border-line bg-surface p-6 shadow-sm sm:p-8"
+    >
+      <h2 class="font-heading text-2xl font-bold text-heading">
+        Our Services Include
+      </h2>
+      <ul class="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          SOLUTIONS_CONTENT.services.map((service) => (
+            <li class="flex items-start gap-2.5 text-sm text-body">
+              <span class="mt-0.5 font-bold text-accent" aria-hidden="true">
+                ✓
+              </span>
+              <span>{service}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</BaseLayout>

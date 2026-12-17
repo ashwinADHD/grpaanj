@@ -1,0 +1,52 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageBanner from "../components/PageBanner.astro";
+import { ABOUT_HIGHLIGHTS, HOME_INTRO, LEADERS } from "../lib/content";
+---
+
+<BaseLayout title="About Us - Aanjaay Group | Software Development | Animation">
+  <PageBanner title="About Us" />
+
+  <section class="mx-auto max-w-6xl px-4 py-14 sm:px-6">
+    <div class="space-y-4 text-base leading-relaxed text-body">
+      {HOME_INTRO.paragraphs.map((p) => <p>{p}</p>)}
+    </div>
+  </section>
+
+  <section class="bg-surface/60 border-y border-line py-14">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <div class="grid gap-6 md:grid-cols-3">
+        {
+          ABOUT_HIGHLIGHTS.map((item) => (
+            <div class="rounded-xl border border-line bg-surface p-6 shadow-sm">
+              <h3 class="font-heading text-xl font-bold text-heading">
+                {item.title}
+              </h3>
+              <p class="mt-3 text-sm leading-relaxed text-body">
+                {item.description}
+              </p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 py-14 sm:px-6">
+    <h2 class="mb-8 text-center font-heading text-3xl font-bold text-heading">
+      People Behind Us
+    </h2>
+    <div class="grid gap-6 md:grid-cols-2">
+      {
+        LEADERS.map((leader) => (
+          <article class="rounded-xl border border-line bg-surface p-6 shadow-sm">
+            <h3 class="font-heading text-lg font-bold text-heading">
+              {leader.name}
+            </h3>
+            <p class="mt-3 text-sm leading-relaxed text-body">{leader.bio}</p>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+</BaseLayout>

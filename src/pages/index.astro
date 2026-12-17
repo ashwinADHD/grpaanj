@@ -1,0 +1,124 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import HeroCarousel from "../components/HeroCarousel";
+import {
+  FOCUS_PILLARS,
+  GROUP_COMPANIES,
+  HERO_SLIDES,
+  HOME_INTRO,
+} from "../lib/content";
+---
+
+<BaseLayout
+  title="Aanjaay Group | Software Development | Biotechnology | Corporate Solutions"
+>
+  <HeroCarousel client:load slides={HERO_SLIDES} />
+
+  <section id="welcome" class="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+    <div class="mb-10 text-center">
+      <p
+        class="text-xs font-semibold uppercase tracking-widest text-accent sm:text-sm"
+      >
+        {HOME_INTRO.eyebrow}
+      </p>
+      <h2 class="mt-2 font-heading text-3xl font-bold text-heading sm:text-4xl">
+        {HOME_INTRO.heading}
+      </h2>
+    </div>
+
+    <div class="grid items-center gap-10 lg:grid-cols-2">
+      <div class="space-y-4 text-base leading-relaxed text-body">
+        {HOME_INTRO.paragraphs.map((p) => <p>{p}</p>)}
+      </div>
+      <div
+        class="overflow-hidden rounded-xl border border-line bg-surface shadow-sm"
+      >
+        <img
+          src={HOME_INTRO.image}
+          alt="Welcome to Aanjaay Group"
+          class="h-full w-full object-cover"
+          loading="lazy"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-surface/60 border-y border-line py-16">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <div class="mb-10 text-center">
+        <h2 class="font-heading text-3xl font-bold text-heading sm:text-4xl">
+          Aanjaay Group
+        </h2>
+      </div>
+
+      <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          GROUP_COMPANIES.map((company) => (
+            <article class="group overflow-hidden rounded-xl border border-line bg-surface shadow-sm transition-shadow hover:shadow-md">
+              <div class="aspect-[16/10] overflow-hidden bg-canvas">
+                <img
+                  src={company.image}
+                  alt={company.name}
+                  class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                  loading="lazy"
+                />
+              </div>
+              <div class="p-5">
+                <h3 class="font-heading text-lg font-bold text-heading">
+                  {company.href ? (
+                    <a
+                      href={company.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="transition-colors hover:text-accent"
+                    >
+                      {company.name}
+                    </a>
+                  ) : (
+                    company.name
+                  )}
+                </h3>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        FOCUS_PILLARS.map((pillar) => (
+          <article class="flex flex-col overflow-hidden rounded-xl border border-line bg-surface shadow-sm transition-shadow hover:shadow-md">
+            <a href={pillar.href} class="aspect-[16/10] overflow-hidden">
+              <img
+                src={pillar.image}
+                alt={pillar.title}
+                class="h-full w-full object-cover transition-transform duration-300 hover:scale-105"
+                loading="lazy"
+              />
+            </a>
+            <div class="flex flex-1 flex-col p-6">
+              <h2 class="font-heading text-xl font-bold text-heading">
+                {pillar.title}
+              </h2>
+              <p class="mt-2 flex-1 text-sm leading-relaxed text-body">
+                {pillar.excerpt}
+              </p>
+              <div class="mt-5">
+                <a
+                  href={pillar.href}
+                  class="inline-flex items-center gap-1.5 text-sm font-semibold text-accent hover:text-accent-hover"
+                >
+                  <span>Read more</span>
+                  <span aria-hidden="true">→</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+</BaseLayout>
