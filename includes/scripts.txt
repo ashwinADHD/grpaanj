@@ -20,6 +20,21 @@
 <script src="js/theme.js"></script>
 <!-- float -->
 <script src="css/floating-wpp.js"></script>
+<script type="text/javascript">
+jQuery(function ($) {
+    $('#myButton').floatingWhatsApp({
+        phone: '+919884624100',
+        popupMessage: 'Hello, how can we help you?',
+        message: "Hi",
+        showPopup: true,
+        showOnIE: false,
+        headerTitle: 'WhatsApp Chat!',
+        headerColor: '#52ce5f',
+        backgroundColor: '#ffffff',
+        buttonImage: '<img src="img/whatsapp1.png" alt="WhatsApp" />'
+    });
+});
+</script>
 
 <script type="text/javascript">
 jQuery(window).scroll(function(){ 

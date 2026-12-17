@@ -7,10 +7,7 @@
 </head>
 <body class="s4">
 <!-- header-start -->
-<?php include('includes/header.php'); 
-ob_start();
-session_start();
-?>
+<?php include('includes/header.php'); ?>
 <script src='https://www.google.com/recaptcha/api.js'></script>
 
 <!-- header-end -->
@@ -69,105 +66,27 @@ session_start();
         <div class="g-recaptcha" data-callback="correctCaptcha" data-sitekey="6LeUmoIbAAAAAHfjcDf1pWX1GuzVRxD-W9EgcGrl">
             </div></div>
             <div class="sdsw-free-input-box">
-              <input type="submit" id="submit" onClick="return validateContact();"  value="Send">
-			  <input type="hidden" id="captcha_check" value=""> </input>
+              <input type="submit" id="submit" onClick="return validateContact();" value="Send">
             </div>
           </form>
 		   <script type="text/javascript">
     function validateContact(){
-       
-         var captcha_response = grecaptcha.getResponse();
-  if(captcha_response.length == 0)
-  {
-    alert("Captcha cannot be empty");
-     
-      return false;
-  }
+        var captcha_response = grecaptcha.getResponse();
+        if(captcha_response.length == 0) {
+            alert("Captcha cannot be empty");
+            return false;
+        }
     }
     </script>
-          <script type="text/javascript">
-    function captcha_validation(){
-        var val = document.getElementById("6_letters_code").value;
-          
-        
-        $.ajax({
-        type: "POST",
-        url: "captcha_validate.php",
-        data: {val:val},
-        cache: false,
-        beforeSend: function() {
-        $('.loader').html('<img src="images/loader.gif" alt="" width="24" height="24" >');
-        },
-        success: function(html) {
-           var out = html.trim();     
-        if(out=='no') {
-
-            document.getElementById("captcha_check").value="1";
-         
-document.getElementById("capchaspan").innerHTML='Please enter valid capcha code';
-document.getElementById('emailid').focus();
-return false;
-        }else{
-             document.getElementById("captcha_check").value="0";
-document.getElementById("capchaspan").innerHTML='';
-        }
-          
-      }
-      });
-
-}
-</script>
           <?php
            if(!empty($_GET['msg']) && $_GET['msg']=='success'){
-	
-                       
-                          echo "<div style='text-align: center;
-    color: #FFFFFF;
-    width: 100%;
-    float: left;
-    padding: 1px;
-  
-    margin: 10px 0;
-    font-size: 15px;
-    border-radius: 5px;
-    background: #5EC555;
-    box-shadow: 0px 3px 0px #3CAB32;
-    -moz-box-shadow: 0px 3px 0px #3CAB32;
-    -webkit-box-shadow: 0px 3px 0px #3CAB32;'>Your Message has been submitted successfully.</div>";
-                          }
-                          else if(!empty($_GET['msg']) && $_GET['msg']=='failed'){
-                              
-                              echo "<div style='text-align: center;
-    color: #FFFFFF;
-    width: 100%;
-    float: left;
-    padding: 1px;
-    
-    margin: 10px 0;
-    font-size: 15px;
-    border-radius: 5px;
-    background: #5EC555;
-    box-shadow: 0px 3px 0px #3CAB32;
-    -moz-box-shadow: 0px 3px 0px #3CAB32;
-    -webkit-box-shadow: 0px 3px 0px #3CAB32;'>Message Sending Failed. Plesae try again!</div>";
-                          }
-                          else if(!empty($_GET['msg']) && $_GET['msg']=='wrong captcha'){
-                          
-                          echo "<div style='text-align: center;
-    color: #FFFFFF;
-    width: 100%;
-    float: left;
-    padding: 1px;
-    /* font-weight: bold; */
-    margin: 10px 0;
-    font-size: 15px;
-    border-radius: 5px;
-    background: #5EC555;
-    box-shadow: 0px 3px 0px #3CAB32;
-    -moz-box-shadow: 0px 3px 0px #3CAB32;
-    -webkit-box-shadow: 0px 3px 0px #3CAB32;'>Wrong Captcha. Plesae try again!</div>";  
-                        }
-                        ?>
+                          echo "<div style='text-align: center; color: #FFFFFF; width: 100%; float: left; padding: 8px; margin: 10px 0; font-size: 15px; border-radius: 5px; background: #5EC555; box-shadow: 0px 3px 0px #3CAB32;'>Your Message has been submitted successfully.</div>";
+           } else if(!empty($_GET['msg']) && $_GET['msg']=='failed'){
+                          echo "<div style='text-align: center; color: #FFFFFF; width: 100%; float: left; padding: 8px; margin: 10px 0; font-size: 15px; border-radius: 5px; background: #D9534F; box-shadow: 0px 3px 0px #B52B27;'>Message Sending Failed. Please try again!</div>";
+           } else if(!empty($_GET['msg']) && $_GET['msg']=='wrong captcha'){
+                          echo "<div style='text-align: center; color: #FFFFFF; width: 100%; float: left; padding: 8px; margin: 10px 0; font-size: 15px; border-radius: 5px; background: #D9534F; box-shadow: 0px 3px 0px #B52B27;'>Wrong Captcha. Please try again!</div>";
+           }
+          ?>
         </div>
       </div>
     </div>
@@ -210,12 +129,5 @@ document.getElementById("capchaspan").innerHTML='';
 </footer>
 <!-- footer-end -->
 <?php include('includes/scripts.txt'); ?>
-<script language='JavaScript' type='text/javascript'>
-function refreshCaptcha()
-{
-	var img = document.images['captchaimg'];
-	img.src = img.src.substring(0,img.src.lastIndexOf("?"))+"?rand="+Math.random()*1000;
-}
-</script>
 </body>
 </html>

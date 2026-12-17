@@ -13,8 +13,6 @@
                 <li><a class="active2"  href="about-us.php">About Us</a></li>
                 <li><a class="active3"  href="career.php">Career</a> </li>
                 <li><a class="active4"  href="contact-us.php">Contact Us</a></li> 
-                  </ul>
-                </li>
               </ul>
             </nav>
           </div>

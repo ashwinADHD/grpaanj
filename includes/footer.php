@@ -53,19 +53,3 @@
       </div>
     </div>
   </div>
-  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-<script type="text/javascript">
-    $(function () {
-        $('#myButton').floatingWhatsApp({
-            phone: '+919884624100',
-            popupMessage: 'Hello, how can we help you?',
-            message: "Hi",
-            showPopup: true,
-            showOnIE: false,
-            headerTitle: 'WhatsApp Chat!',
-            headerColor: '#52ce5f',
-            backgroundColor: '#ffff',
-            buttonImage: '<img src="img/whatsapp1.png" />'
-        });
-    });
-</script>
