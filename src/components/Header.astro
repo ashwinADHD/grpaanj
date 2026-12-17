@@ -111,14 +111,19 @@ const currentPath = Astro.url.pathname.replace(/\/+$/, "") || "/";
 </header>
 
 <script>
-  const toggle = document.getElementById("mobile-menu-toggle");
-  const menu = document.getElementById("mobile-menu");
+  function initMobileMenu() {
+    const toggle = document.getElementById("mobile-menu-toggle");
+    const menu = document.getElementById("mobile-menu");
 
-  if (toggle && menu) {
-    toggle.addEventListener("click", () => {
-      const expanded = toggle.getAttribute("aria-expanded") === "true";
-      toggle.setAttribute("aria-expanded", String(!expanded));
-      menu.classList.toggle("hidden");
-    });
+    if (toggle && menu && !toggle.dataset.bound) {
+      toggle.dataset.bound = "true";
+      toggle.addEventListener("click", () => {
+        const expanded = toggle.getAttribute("aria-expanded") === "true";
+        toggle.setAttribute("aria-expanded", String(!expanded));
+        menu.classList.toggle("hidden");
+      });
+    }
   }
+
+  document.addEventListener("astro:page-load", initMobileMenu);
 </script>

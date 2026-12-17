@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Check, Copy, Mail, MapPin, Phone } from "lucide-react";
+import { ArrowUpRight, Check, Copy, Mail, MapPin, Phone } from "lucide-react";
 
 interface PhoneEntry {
   readonly display: string;
@@ -9,6 +9,7 @@ interface PhoneEntry {
 interface ContactDetailsProps {
   companyName: string;
   address: string;
+  mapUrl: string;
   phones: readonly PhoneEntry[];
   email: string;
 }
@@ -16,6 +17,7 @@ interface ContactDetailsProps {
 export default function ContactDetails({
   companyName,
   address,
+  mapUrl,
   phones,
   email,
 }: ContactDetailsProps) {
@@ -43,6 +45,15 @@ export default function ContactDetails({
           <div>
             <p className="font-semibold text-heading">{companyName}</p>
             <p className="mt-1 leading-relaxed">{address}</p>
+            <a
+              href={mapUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-accent transition-colors hover:text-accent-hover"
+            >
+              <span>View on Google Maps</span>
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </a>
           </div>
         </div>
 

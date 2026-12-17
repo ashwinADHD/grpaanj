@@ -1,8 +1,8 @@
 ---
 import "../styles/global.css";
+import { ClientRouter, fade } from "astro:transitions";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
-import WhatsAppButton from "../components/WhatsAppButton";
 import { SITE } from "../lib/site";
 
 interface Props {
@@ -29,6 +29,7 @@ const gaId = import.meta.env.PUBLIC_GA_ID;
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap"
       rel="stylesheet"
     />
+    <ClientRouter />
     {
       gaId && (
         <script
@@ -49,14 +50,9 @@ const gaId = import.meta.env.PUBLIC_GA_ID;
   </head>
   <body class="flex min-h-screen flex-col bg-canvas text-body antialiased">
     <Header />
-    <main class="flex-1">
+    <main class="flex-1" transition:animate={fade({ duration: "0.28s" })}>
       <slot />
     </main>
     <Footer />
-    <WhatsAppButton
-      client:idle
-      phone={SITE.whatsappNumber}
-      companyName={SITE.name}
-    />
   </body>
 </html>

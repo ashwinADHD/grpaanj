@@ -16,6 +16,7 @@ import { SITE } from "../lib/site";
           client:visible
           companyName={SITE.name}
           address={SITE.address}
+          mapUrl={SITE.mapUrl}
           phones={SITE.phones}
           email={SITE.email}
         />
@@ -30,22 +31,6 @@ import { SITE } from "../lib/site";
           </h2>
           <ContactForm client:visible recipientEmail={SITE.email} />
         </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="bg-surface/50 border-t border-line py-14">
-    <div class="mx-auto max-w-6xl px-4 sm:px-6">
-      <h2 class="mb-8 text-center font-heading text-3xl font-bold text-heading">
-        Location
-      </h2>
-      <div class="overflow-hidden rounded-xl border border-line shadow-sm">
-        <iframe
-          src={SITE.mapEmbedUrl}
-          title="Aanjaay Group Office Location"
-          class="h-64 w-full border-0 sm:h-80 lg:h-96"
-          loading="lazy"
-          allowfullscreen></iframe>
       </div>
     </div>
   </section>
