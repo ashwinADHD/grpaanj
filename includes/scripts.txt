@@ -1,0 +1,44 @@
+
+<!-- Scripts -->
+<script src="js/jquery-3.2.0.min.js"></script>
+<script src="js/jquery-ui.js"></script>
+<script src="js/owl.carousel.min.js"></script>
+<script src="js/jquery.pogo-slider.min.js"></script>
+<script src="js/jquery.counterup.min.js"></script>
+<script src="js/parallax.js"></script>
+<script src="js/countdown.js"></script>
+<script src="js/jquery.fancybox.min.js"></script>
+<script src="js/imagesLoaded-PACKAGED.js"></script>
+<script src="js/isotope-packaged.js"></script>
+<script src="js/jquery.meanmenu.js"></script>
+<script src="js/jquery.scrollUp.js"></script>
+<script src="js/jquery.magnific-popup.min.js"></script>
+<script src="js/jquery.mixitup.min.js"></script>
+<script src="js/jquery.waypoints.min.js"></script>
+<script src="js/popper.min.js"></script>
+<script src="js/bootstrap.min.js"></script>
+<script src="js/theme.js"></script>
+<!-- float -->
+<script src="css/floating-wpp.js"></script>
+
+<script type="text/javascript">
+jQuery(window).scroll(function(){ 
+
+var a = 250;
+var b = 150;
+var pos = jQuery(window).scrollTop();
+if(pos > a) {
+
+    jQuery(".mean-container").addClass("stickyheader");
+    jQuery(".mean-container").removeClass("removestickyheader");
+}
+else if (pos < a && pos > b) {
+  jQuery(".stickyheader").addClass("removestickyheader");
+    jQuery(".mean-container").removeClass("stickyheader");  
+}
+else {
+    jQuery(".mean-container").removeClass("stickyheader");
+    jQuery(".mean-container").removeClass("removestickyheader");
+}
+});
+</script>
