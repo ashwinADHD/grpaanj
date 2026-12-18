@@ -27,3 +27,8 @@ npm run build    # Build static site to ./dist
 - **Next step** (add/remove postings without editing base code):
   - **Option A (Headless / Git-backed CMS — Recommended for static hosting)**: Use Sanity, Contentful, or Decap CMS so postings can be added/removed from a dashboard (authentication and 2FA are handled by the CMS/Git provider; no custom `/admin` page or database needed).
   - **Option B (Custom Admin Portal + Database + 2FA)**: Add a backend API (e.g., Cloudflare Workers + D1 or Supabase/Postgres) and a protected `/admin` page with 2-Factor Authentication (TOTP/passkeys or Cloudflare Access) for instant updates without site rebuilds.
+
+### 3. Updating Complete Website Context
+
+- **Current behavior**: `main` / `v2.0` carries the baseline migrated copy in `src/lib/content.ts` and `src/pages/index.astro`.
+- **Next step**: Update the complete website context across all pages (Home, About Us, Solutions, R&D, Customer Satisfaction, Career, and Footer) to reflect current 2026 offerings—Software Consultancy, SDE, AI/ML, Biotechnology, Specialty Pharmaceuticals, Corporate M&A Advisory, Exports, Precision Engineering Manufacturing, and Defense Systems.
