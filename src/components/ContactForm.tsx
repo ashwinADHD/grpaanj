@@ -83,7 +83,7 @@ export default function ContactForm({ recipientEmail }: ContactFormProps) {
           value={name}
           onChange={(e) => setName(e.target.value)}
           placeholder="Your full name"
-          className="placeholder:text-body/60 w-full rounded-lg border border-line bg-canvas px-4 py-2.5 text-sm text-heading focus:border-accent focus:outline-none"
+          className="input-field"
         />
       </div>
 
@@ -102,7 +102,7 @@ export default function ContactForm({ recipientEmail }: ContactFormProps) {
           value={phone}
           onChange={(e) => setPhone(e.target.value)}
           placeholder="e.g. 98846 24100"
-          className="placeholder:text-body/60 w-full rounded-lg border border-line bg-canvas px-4 py-2.5 text-sm text-heading focus:border-accent focus:outline-none"
+          className="input-field"
         />
       </div>
 
@@ -120,7 +120,7 @@ export default function ContactForm({ recipientEmail }: ContactFormProps) {
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           placeholder="you@example.com"
-          className="placeholder:text-body/60 w-full rounded-lg border border-line bg-canvas px-4 py-2.5 text-sm text-heading focus:border-accent focus:outline-none"
+          className="input-field"
         />
       </div>
 
@@ -138,7 +138,7 @@ export default function ContactForm({ recipientEmail }: ContactFormProps) {
           value={message}
           onChange={(e) => setMessage(e.target.value)}
           placeholder="How can we help you?"
-          className="placeholder:text-body/60 w-full rounded-lg border border-line bg-canvas px-4 py-2.5 text-sm text-heading focus:border-accent focus:outline-none"
+          className="input-field"
         />
       </div>
 
