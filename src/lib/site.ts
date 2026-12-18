@@ -12,12 +12,14 @@ export interface SocialLink {
 export const SITE = {
   name: "Aanjaay Group",
   fullName: "Aanjaay Group of Companies",
-  tagline: "The Strategist to win.",
+  tagline: "The Strategist to Win.",
   description:
-    "The Strategist to win. The Aanjaay Group companies is one of the " +
-    "premier business conglomerate of India.",
+    "The Strategist to Win. Aanjaay Group of Companies is a legacy-driven " +
+    "Indian conglomerate spanning Software Consultancy, SDE & AI/ML, " +
+    "Biotechnology, Specialty Pharmaceuticals, Corporate M&A Advisory, " +
+    "Exports, Precision Engineering Manufacturing, and Defense Systems.",
   address:
-    "No.3, 2nd Floor, Swaminathan Street, West Mambalam, " +
+    "No. 3, 2nd Floor, Swaminathan Street, West Mambalam, " +
     "Chennai - 600 033, India.",
   phones: [
     { display: "+91-44-4356 4679", href: "tel:04443564679" },
